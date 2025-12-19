@@ -1,0 +1,6 @@
+playwright
+fastapi
+uvicorn
+python-dotenv
+supabase
+requests

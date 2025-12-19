@@ -1,0 +1,29 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from App.api.scraper_api import router as scraper_router
+from dotenv import load_dotenv
+
+# Charger les variables d'environnement
+load_dotenv()
+
+app = FastAPI(title="Quote Scraper API", version="1.0.0")
+
+# Configuration CORS pour le frontend Nuxt
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # URL du frontend Nuxt
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Routes
+app.include_router(scraper_router, prefix="/api/scraper", tags=["scraper"])
+
+@app.get("/")
+def read_root():
+    return {"status": "Quote Scraper API is running", "version": "1.0.0"}
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
