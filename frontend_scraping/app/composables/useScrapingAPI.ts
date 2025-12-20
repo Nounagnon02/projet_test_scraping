@@ -1,0 +1,60 @@
+export const useScrapingAPI = () => {
+  const baseURL = 'http://localhost:8000/api/scraper'
+
+  const startScraping = async (topic: string) => {
+    try {
+      const response = await $fetch(`${baseURL}/start`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: {
+          topic
+        }
+      })
+      return response
+    } catch (error) {
+      console.error('Erreur lors du démarrage du scraping:', error)
+      throw error
+    }
+  }
+
+  const stopScraping = async () => {
+    try {
+      const response = await $fetch(`${baseURL}/stop`, {
+        method: 'POST'
+      })
+      return response
+    } catch (error) {
+      console.error('Erreur lors de l\'arrêt du scraping:', error)
+      throw error
+    }
+  }
+
+  const getStatus = async () => {
+    try {
+      const response = await $fetch(`${baseURL}/status`)
+      return response
+    } catch (error) {
+      console.error('Erreur lors de la récupération du statut:', error)
+      throw error
+    }
+  }
+
+  const downloadData = async (topic: string, format: 'csv' | 'json') => {
+    try {
+      const response = await $fetch(`${baseURL}/download/${topic}/${format}`)
+      return response
+    } catch (error) {
+      console.error('Erreur lors du téléchargement des données:', error)
+      throw error
+    }
+  }
+
+  return {
+    startScraping,
+    stopScraping,
+    getStatus,
+    downloadData
+  }
+}

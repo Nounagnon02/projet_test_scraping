@@ -11,7 +11,7 @@ app = FastAPI(title="Quote Scraper API", version="1.0.0")
 # Configuration CORS pour le frontend Nuxt
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # URL du frontend Nuxt
+    allow_origins=["http://localhost:3000", "http://localhost:3001"],  # URL du frontend Nuxt
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
