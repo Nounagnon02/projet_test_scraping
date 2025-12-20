@@ -14,6 +14,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000", 
         "http://localhost:3001",
+        "https://projettestscraping.vercel.app",
+        "https://projet-test-scraping.onrender.com",
         "https://*.vercel.app",
         "https://*.render.com"
     ],
