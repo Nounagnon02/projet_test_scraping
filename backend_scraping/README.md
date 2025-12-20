@@ -325,31 +325,6 @@ Le système d'arrêt fonctionne maintenant avec :
 
 ---
 
-## 🚀 Déploiement
-
-### Production avec Docker (optionnel)
-
-Créez un `Dockerfile` :
-
-```dockerfile
-FROM python:3.10-slim
-
-WORKDIR /app
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-RUN playwright install chromium
-
-COPY . .
-
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
-```
-
-Construire et lancer :
-```bash
-docker build -t quote-scraper-api .
-docker run -p 8000:8000 --env-file .env quote-scraper-api
-```
 
 ### Variables d'environnement en production
 
@@ -359,17 +334,7 @@ docker run -p 8000:8000 --env-file .env quote-scraper-api
 
 ---
 
-## 📝 Licence
 
-Ce projet est sous licence MIT.
-
----
-
-## 👨‍💻 Auteur
-
-Développé pour le projet de web scraping avec Nuxt frontend.
-
----
 
 ## 🤝 Contribution
 
@@ -385,5 +350,3 @@ Pour toute question ou problème :
 3. Ouvrez une issue sur GitHub
 
 ---
-
-**Bon scraping ! 🚀**

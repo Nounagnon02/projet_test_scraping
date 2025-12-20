@@ -32,12 +32,12 @@ Le projet est divisé en deux parties distinctes :
 
 ```mermaid
 graph TD
-    User[Utilisateur] -->|Interface Web| Frontend[Frontend (Nuxt 4)]
-    Frontend -->|API REST| Backend[Backend (FastAPI)]
-    Backend -->|Automatisation| Playwright[Playwright Browser]
-    Playwright -->|Scrape| Target[BrainyQuote.com]
-    Backend -->|Persistance| DB[(Supabase DB)]
-    Backend -->|Images| Storage[Supabase Storage]
+    User["Utilisateur"] -->|Interface Web| Frontend["Frontend (Nuxt 4)"]
+    Frontend -->|API REST| Backend["Backend (FastAPI)"]
+    Backend -->|Automatisation| Playwright["Playwright Browser"]
+    Playwright -->|Scrape| Target["BrainyQuote.com"]
+    Backend -->|Persistance| DB[("Supabase DB")]
+    Backend -->|Images| Storage["Supabase Storage"]
 ```
 
 *   **`frontend_scraping/`** : L'interface utilisateur (Vue.js/Nuxt).

@@ -7,7 +7,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiUrl: process.env.NUXT_PUBLIC_API_URL || 'https://projet-test-scraping.onrender.com/api/scraper'
+      apiUrl: process.env.NUXT_PUBLIC_API_URL || 'http://localhost:8000/api/scraper'
     }
   },
 
