@@ -14,6 +14,6 @@ services:
         sync: false  # Configurer dans Render Dashboard > Environment
       # Variables non-sensibles
       - key: PLAYWRIGHT_BROWSERS_PATH
-        value: /ms-playwright
+        value: /home/app/ms-playwright
       - key: PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS
         value: "true"
