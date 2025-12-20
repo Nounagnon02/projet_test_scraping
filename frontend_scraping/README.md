@@ -304,12 +304,46 @@ npm run build
 npm run preview
 ```
 
-### Déploiement
+### Déploiement sur Vercel
 
-Le frontend Nuxt peut être déployé sur :
-- **Vercel** : `vercel deploy`
-- **Netlify** : `netlify deploy`
-- **Node.js** : Build et servir avec le serveur Nitro intégré
+Le frontend est configuré pour un déploiement sur Vercel.
+
+#### Configuration
+
+Le fichier `vercel.json` à la racine du projet parent gère le déploiement :
+
+```json
+{
+  "framework": "nuxtjs",
+  "buildCommand": "cd frontend_scraping && npm install && npm run build",
+  "outputDirectory": "frontend_scraping/.output",
+  "env": {
+    "NUXT_PUBLIC_API_URL": "https://projet-test-scraping-2.onrender.com/api/scraper"
+  }
+}
+```
+
+#### Étapes de déploiement
+
+1. **Connecter à Vercel**
+   - Allez sur [vercel.com](https://vercel.com)
+   - Importez votre repo GitHub
+   - Vercel détectera automatiquement la configuration
+
+2. **Variables d'environnement** (optionnel)
+   
+   Si vous voulez personnaliser l'URL de l'API :
+   - Allez dans **Settings → Environment Variables**
+   - Ajoutez `NUXT_PUBLIC_API_URL` avec l'URL de votre backend
+
+3. **Déployer**
+   - Chaque push sur `main` déclenche un déploiement automatique
+   - Le build prend environ 1-2 minutes
+
+#### URL de production
+
+- **Frontend** : https://projettestscraping.vercel.app
+- **Backend API** : https://projet-test-scraping-2.onrender.com
 
 **Variables d'environnement en production :**
 

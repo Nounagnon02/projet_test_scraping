@@ -122,6 +122,84 @@ L'application est nativement bilingue.
 
 ---
 
+## ☁️ Déploiement en Production
+
+Le projet est configuré pour un déploiement sur **Render** (backend) et **Vercel** (frontend).
+
+### 🔗 URLs de Production
+
+| Service | URL |
+|---------|-----|
+| **Frontend** | https://projettestscraping.vercel.app |
+| **Backend API** | https://projet-test-scraping-2.onrender.com |
 
 ---
-*Développé  par Prince KANGBODE*
+
+### 🐳 Backend sur Render (Docker)
+
+Le backend utilise Docker pour le déploiement avec Playwright pré-installé.
+
+#### Fichiers de configuration
+- `render.yaml` - Configuration du service Render
+- `backend_scraping/Dockerfile` - Image Docker avec Playwright
+
+#### Étapes de déploiement
+
+1. **Connecter le repo GitHub à Render**
+   - Créez un compte sur [render.com](https://render.com)
+   - Cliquez sur "New" → "Web Service"
+   - Connectez votre dépôt GitHub
+
+2. **Configurer les variables d'environnement**
+   
+   Dans **Render Dashboard → Environment**, ajoutez :
+   
+   | Variable | Valeur |
+   |----------|--------|
+   | `SUPABASE_URL` | `https://votre-projet.supabase.co` |
+   | `SUPABASE_KEY` | Votre clé service role |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Votre clé service role |
+   | `PLAYWRIGHT_BROWSERS_PATH` | `/home/app/ms-playwright` |
+   | `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` | `true` |
+
+   > ⚠️ **Important** : Le chemin Playwright doit être exactement `/home/app/ms-playwright`
+
+3. **Déployer**
+   - Render détectera automatiquement le `render.yaml`
+   - Le build Docker prend ~2-3 minutes
+
+---
+
+### 🔺 Frontend sur Vercel
+
+Le frontend Nuxt est déployé sur Vercel avec le preset `vercel`.
+
+#### Fichiers de configuration
+- `vercel.json` (racine) - Configuration Vercel pour le sous-dossier
+- `frontend_scraping/nuxt.config.ts` - Preset Nitro `vercel`
+
+#### Étapes de déploiement
+
+1. **Connecter le repo GitHub à Vercel**
+   - Créez un compte sur [vercel.com](https://vercel.com)
+   - Importez votre projet depuis GitHub
+
+2. **Configuration automatique**
+   
+   Le fichier `vercel.json` à la racine gère automatiquement :
+   - Le build dans le sous-dossier `frontend_scraping/`
+   - La variable d'environnement `NUXT_PUBLIC_API_URL`
+
+3. **Vérifier le déploiement**
+   - Vercel déploie automatiquement à chaque push sur `main`
+
+---
+
+### 🔄 Redéploiement
+
+- **Backend (Render)** : Push sur GitHub → Redéploiement automatique (~3 min)
+- **Frontend (Vercel)** : Push sur GitHub → Redéploiement automatique (~1 min)
+
+---
+
+*Développé par Prince KANGBODE*

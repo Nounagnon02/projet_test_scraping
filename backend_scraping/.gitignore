@@ -36,3 +36,9 @@ playwright/.cache/
 dist/
 build/
 *.egg-info/
+
+
+#docs
+DEPLOY_GUIDE.md
+DEPLOYMENT_URLS.txt
+RENDER_DEPLOY.md

@@ -326,7 +326,73 @@ Le système d'arrêt fonctionne maintenant avec :
 ---
 
 
-### Variables d'environnement en production
+## ☁️ Déploiement sur Render
+
+Le backend est déployé sur Render avec Docker pour supporter Playwright.
+
+### Configuration Docker
+
+Le `Dockerfile` inclut :
+- Python 3.11 slim
+- Toutes les dépendances système pour Chromium
+- Installation automatique de Playwright et Chromium
+
+### Fichiers de configuration
+
+- `Dockerfile` - Image Docker optimisée pour Render
+- `render.yaml` (racine du projet) - Configuration du service
+
+### Étapes de déploiement
+
+1. **Créer un service sur Render**
+   - Allez sur [render.com](https://render.com)
+   - Créez un "New Web Service"
+   - Connectez votre repo GitHub
+
+2. **Configurer les variables d'environnement**
+
+   Dans **Render Dashboard → Environment**, ajoutez :
+
+   | Variable | Valeur | Description |
+   |----------|--------|-------------|
+   | `SUPABASE_URL` | `https://xxx.supabase.co` | URL de votre projet Supabase |
+   | `SUPABASE_KEY` | `eyJhbG...` | Clé service role Supabase |
+   | `SUPABASE_SERVICE_ROLE_KEY` | `eyJhbG...` | Même clé que ci-dessus |
+   | `PLAYWRIGHT_BROWSERS_PATH` | `/home/app/ms-playwright` | ⚠️ Chemin exact requis |
+   | `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` | `true` | Désactive la validation |
+
+   > [!WARNING]
+   > Le chemin Playwright **DOIT** être `/home/app/ms-playwright` sinon le navigateur ne sera pas trouvé !
+
+3. **Vérifier le déploiement**
+   - Le build Docker prend ~3-4 minutes
+   - Vérifiez les logs pour `Your service is live 🎉`
+
+### URL de production
+
+- **API** : https://projet-test-scraping-2.onrender.com
+- **Docs Swagger** : https://projet-test-scraping-2.onrender.com/docs
+- **Health Check** : https://projet-test-scraping-2.onrender.com/health
+
+### Dépannage Render
+
+#### Erreur "Executable doesn't exist at /ms-playwright"
+
+**Cause** : Variable `PLAYWRIGHT_BROWSERS_PATH` incorrecte.
+
+**Solution** : Changez la valeur en `/home/app/ms-playwright` dans le dashboard Render.
+
+#### Le service redémarre continuellement
+
+**Cause** : Mémoire insuffisante ou erreur au démarrage.
+
+**Solution** :
+- Vérifiez les logs dans Render Dashboard
+- Assurez-vous que toutes les variables d'environnement sont configurées
+
+---
+
+### Variables d'environnement (Sécurité)
 
 - Utilisez des secrets managers (AWS Secrets Manager, Google Secret Manager, etc.)
 - Ne stockez JAMAIS les clés dans le code

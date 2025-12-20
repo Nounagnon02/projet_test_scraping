@@ -1,6 +1,6 @@
 export const useScrapingAPI = () => {
   const config = useRuntimeConfig()
-  const baseURL = config.public.apiUrl || 'https://projet-test-scraping.onrender.com/api/scraper'
+  const baseURL = config.public.apiUrl || 'https://projet-test-scraping-2.onrender.com/api/scraper'
 
   const startScraping = async (topic: string, startPage: number = 1, resumeProgress: number = 0) => {
     try {
