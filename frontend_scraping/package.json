@@ -6,7 +6,7 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "nuxt preview",
+    "preview": "nuxt preview --port $PORT --host 0.0.0.0",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
