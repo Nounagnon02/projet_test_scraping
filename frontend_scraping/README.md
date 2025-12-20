@@ -6,6 +6,8 @@ Interface utilisateur moderne et responsive pour contrôler le scraper de citati
 
 ## 📋 Fonctionnalités
 
+- ✅ **Multilingue** : Support complet Français 🇫🇷 et Anglais 🇺🇸
+- ✅ **Traduction Auto** : Traduction automatique des sujets de recherche
 - ✅ **Interface intuitive** : Design moderne avec gradients et animations
 - ✅ **Formulaire de saisie** : Recherche par sujet avec suggestions trending
 - ✅ **Contrôle temps réel** : Démarrage et arrêt du scraping
@@ -76,6 +78,7 @@ Le frontend démarrera sur `http://localhost:3001` (ou 3000 si disponible)
 
 **Actions :**
 - **Arrêter** : Stoppe le scraping immédiatement
+-**Reprendre** : Reprend  le scraping immédiatement depuis là où ça a été stoppé
 - Les logs s'affichent automatiquement
 
 ### 3. Page de résultats (`/results`)
@@ -86,6 +89,8 @@ Le frontend démarrera sur `http://localhost:3001` (ou 3000 si disponible)
 - Aperçu des 6 premières citations
 - Boutons de téléchargement CSV et JSON
 - Bouton "Nouveau scraping"
+- Bouton "Arreter"
+- Bouton "Reprendre"
 
 **Actions :**
 - **Télécharger CSV** : Export des données en format CSV
@@ -121,18 +126,35 @@ const data = await api.downloadData('motivational', 'csv') // ou 'json'
 
 ---
 
+## 🌍 Internationalisation (i18n)
+
+L'application utilise `@nuxtjs/i18n` pour le support multilingue.
+
+**Fonctionnement :**
+1.  **Changement de langue** : Via le composant `LanguageSwitcher` (Drapeau dans le header).
+2.  **Traduction des sujets** : Si l'utilisateur cherche "Amour" en Français, l'API traduit automatiquement en "Love" pour chercher sur BrainyQuote (qui est en anglais).
+3.  **Traduction des citations** : Les 20 premières citations sont automatiquement traduites en Français si l'interface est en Français (via l'API MyMemory).
+
+---
+
 ## 📁 Structure du Projet
 
 ```
 frontend_scraping/
 ├── app/
-│   └── app.vue                  # Layout principal (wrapper sombre)
-├── pages/
-│   ├── index.vue                # Page d'accueil (recherche)
-│   ├── scraping.vue             # Page de scraping en cours
-│   └── results.vue              # Page des résultats
-├── composables/
-│   └── useScrapingAPI.ts        # API client pour le backend
+│   ├── components/
+│   │   └── LanguageSwitcher.vue # Sélecteur de langue
+│   ├── composables/
+│   │   ├── useScrapingAPI.ts    # API client pour le backend
+│   │   └── useTranslation.ts    # Service de traduction externe
+│   ├── pages/
+│   │   ├── index.vue            # Page d'accueil (recherche)
+│   │   ├── scraping.vue         # Page de scraping en cours
+│   │   └── results.vue          # Page des résultats
+│   └── app.vue                  # Layout principal
+├── locales/
+│   ├── en.json                  # Traductions Anglaises
+│   └── fr.json                  # Traductions Françaises
 ├── public/                      # Fichiers statiques
 ├── node_modules/                # Dépendances (gitignored)
 ├── .nuxt/                       # Build Nuxt (gitignored)

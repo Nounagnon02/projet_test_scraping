@@ -1,5 +1,6 @@
 export const useScrapingAPI = () => {
-  const baseURL = 'http://localhost:8000/api/scraper'
+  const config = useRuntimeConfig()
+  const baseURL = config.public.apiUrl || 'http://localhost:8000/api/scraper'
 
   const startScraping = async (topic: string, startPage: number = 1, resumeProgress: number = 0) => {
     try {

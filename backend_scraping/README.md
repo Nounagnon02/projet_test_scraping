@@ -2,6 +2,8 @@
 
 API FastAPI pour scraper les citations de BrainyQuote avec automatisation de navigateur (Playwright) et stockage dans Supabase.
 
+Ce backend est conçu pour fonctionner avec l'interface **Nuxt.js** située dans le dossier `../frontend_scraping`.
+
 ---
 
 ## 📋 Fonctionnalités
