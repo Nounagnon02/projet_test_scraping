@@ -1,22 +1,22 @@
 <template>
   <div class="min-h-screen bg-gradient-to-br from-gray-900 via-green-900 to-gray-900">
     <!-- Header -->
-    <header class="flex items-center justify-between p-6">
+    <header class="flex items-center justify-between p-4 sm:p-6">
       <div class="flex items-center space-x-2">
-        <div class="text-green-400 text-2xl">💬</div>
-        <span class="text-xl font-bold text-white">QuoteScraper</span>
+        <div class="text-green-400 text-xl sm:text-2xl">💬</div>
+        <span class="text-base sm:text-xl font-bold text-white">QuoteScraper</span>
       </div>
-      <div class="flex items-center space-x-4">
+      <div class="flex items-center space-x-2 sm:space-x-4">
         <LanguageSwitcher />
-        <button @click="navigateTo('/')" class="p-2 text-gray-400 hover:text-white">🏠</button>
-        <button class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center">
-          <span class="text-white">👤</span>
+        <button @click="navigateTo('/')" class="p-1.5 sm:p-2 text-gray-400 hover:text-white">🏠</button>
+        <button class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-700 flex items-center justify-center">
+          <span class="text-white text-sm sm:text-base">👤</span>
         </button>
       </div>
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-6xl mx-auto px-6 py-8">
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
       <!-- Loading State -->
       <div v-if="loading" class="text-center text-white">
         <div class="text-2xl mb-4">{{ $t('results.loading') }}</div>
@@ -36,33 +36,33 @@
       <!-- Success State -->
       <div v-else>
         <!-- Success Header -->
-        <div class="text-center mb-8">
-          <div class="flex items-center justify-center mb-4">
-            <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center">
-              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="text-center mb-6 sm:mb-8">
+          <div class="flex items-center justify-center mb-3 sm:mb-4">
+            <div class="w-12 h-12 sm:w-16 sm:h-16 bg-green-600 rounded-full flex items-center justify-center">
+              <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
               </svg>
             </div>
           </div>
-          <h1 class="text-4xl font-bold text-white mb-2">{{ $t('results.scraping_completed') }}</h1>
-          <p class="text-gray-300">{{ $t('results.scraped_message', { count: quotes.length, topic: originalTopic }) }}</p>
-          <p v-if="translating" class="text-yellow-400 text-sm mt-2">{{ $t('results.translating') }}</p>
-          <p v-else-if="isTranslated" class="text-green-400 text-sm mt-2">{{ $t('results.translated_success') }}</p>
+          <h1 class="text-2xl sm:text-4xl font-bold text-white mb-2">{{ $t('results.scraping_completed') }}</h1>
+          <p class="text-gray-300 text-sm sm:text-base px-2">{{ $t('results.scraped_message', { count: quotes.length, topic: originalTopic }) }}</p>
+          <p v-if="translating" class="text-yellow-400 text-xs sm:text-sm mt-2">{{ $t('results.translating') }}</p>
+          <p v-else-if="isTranslated" class="text-green-400 text-xs sm:text-sm mt-2">{{ $t('results.translated_success') }}</p>
         </div>
 
         <!-- Progress Summary -->
-        <div class="bg-gray-800 rounded-lg p-6 mb-8">
-          <div class="flex items-center justify-between mb-4">
+        <div class="bg-gray-800 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2 sm:gap-0">
             <div>
-              <div class="text-white font-semibold">{{ $t('results.progress_label') }}</div>
-              <div class="text-gray-400 text-sm">{{ $t('results.target_label') }}: brainyquote.com/topics/{{ topic }}</div>
+              <div class="text-white font-semibold text-sm sm:text-base">{{ $t('results.progress_label') }}</div>
+              <div class="text-gray-400 text-xs sm:text-sm break-all">{{ $t('results.target_label') }}: brainyquote.com/topics/{{ topic }}</div>
             </div>
-            <div class="text-4xl font-bold text-green-400">100%</div>
+            <div class="text-2xl sm:text-4xl font-bold text-green-400">100%</div>
           </div>
-          <div class="w-full bg-gray-700 rounded-full h-3 mb-4">
-            <div class="bg-green-500 h-3 rounded-full w-full"></div>
+          <div class="w-full bg-gray-700 rounded-full h-2 sm:h-3 mb-4">
+            <div class="bg-green-500 h-2 sm:h-3 rounded-full w-full"></div>
           </div>
-          <div class="flex items-center justify-between text-sm">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs sm:text-sm gap-2 sm:gap-0">
             <span class="text-gray-400">{{ quotes.length }} {{ $t('results.stats.quotes').toLowerCase() }}</span>
             <div class="flex items-center space-x-2 text-green-400">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -74,67 +74,67 @@
         </div>
 
         <!-- Stats Cards -->
-        <div class="grid grid-cols-3 gap-6 mb-8">
-          <div class="bg-gray-800 rounded-lg p-6">
-            <div class="flex items-center space-x-3 mb-4">
-              <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                <span class="text-2xl">💬</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+          <div class="bg-gray-800 rounded-lg p-4 sm:p-6">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                <span class="text-xl sm:text-2xl">💬</span>
               </div>
               <div>
-                <div class="text-gray-400 text-sm">{{ $t('results.stats.quotes') }}</div>
-                <div class="text-3xl font-bold text-white">{{ quotes.length }}</div>
+                <div class="text-gray-400 text-xs sm:text-sm">{{ $t('results.stats.quotes') }}</div>
+                <div class="text-2xl sm:text-3xl font-bold text-white">{{ quotes.length }}</div>
               </div>
             </div>
           </div>
-          <div class="bg-gray-800 rounded-lg p-6">
-            <div class="flex items-center space-x-3 mb-4">
-              <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center">
-                <span class="text-2xl">👥</span>
+          <div class="bg-gray-800 rounded-lg p-4 sm:p-6">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                <span class="text-xl sm:text-2xl">👥</span>
               </div>
               <div>
-                <div class="text-gray-400 text-sm">{{ $t('results.stats.unique_authors') }}</div>
-                <div class="text-3xl font-bold text-white">{{ uniqueAuthors }}</div>
+                <div class="text-gray-400 text-xs sm:text-sm">{{ $t('results.stats.unique_authors') }}</div>
+                <div class="text-2xl sm:text-3xl font-bold text-white">{{ uniqueAuthors }}</div>
               </div>
             </div>
           </div>
-          <div class="bg-gray-800 rounded-lg p-6">
-            <div class="flex items-center space-x-3 mb-4">
-              <div class="w-12 h-12 bg-pink-600 rounded-lg flex items-center justify-center">
-                <span class="text-2xl">🖼️</span>
+          <div class="bg-gray-800 rounded-lg p-4 sm:p-6">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-pink-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                <span class="text-xl sm:text-2xl">🖼️</span>
               </div>
               <div>
-                <div class="text-gray-400 text-sm">{{ $t('results.stats.images') }}</div>
-                <div class="text-3xl font-bold text-white">{{ quotesWithImages }}</div>
+                <div class="text-gray-400 text-xs sm:text-sm">{{ $t('results.stats.images') }}</div>
+                <div class="text-2xl sm:text-3xl font-bold text-white">{{ quotesWithImages }}</div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex justify-center space-x-4 mb-8">
+        <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-6 sm:mb-8 px-2 sm:px-0">
           <button 
             @click="downloadCSV" 
-            class="bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 flex items-center space-x-2"
+            class="bg-green-600 hover:bg-green-700 text-white font-medium py-2.5 sm:py-3 px-4 sm:px-8 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 text-sm sm:text-base"
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
             </svg>
             <span>{{ $t('results.buttons.download_csv') }}</span>
           </button>
           <button 
             @click="downloadJSON"
-            class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 flex items-center space-x-2"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 sm:py-3 px-4 sm:px-8 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 text-sm sm:text-base"
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
             </svg>
             <span>{{ $t('results.buttons.download_json') }}</span>
           </button>
           <button 
             @click="newScraping"
-            class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 flex items-center space-x-2"
+            class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-2.5 sm:py-3 px-4 sm:px-8 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 text-sm sm:text-base"
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
             </svg>
             <span>{{ $t('results.buttons.new_scraping') }}</span>
@@ -142,34 +142,34 @@
         </div>
 
         <!-- Data Preview -->
-        <div class="bg-gray-800 rounded-lg p-6">
-          <div class="flex items-center justify-between mb-6">
-            <h2 class="text-xl font-bold text-white">{{ $t('results.data_preview', { count: Math.min(6, quotes.length) }) }}</h2>
+        <div class="bg-gray-800 rounded-lg p-4 sm:p-6">
+          <div class="flex items-center justify-between mb-4 sm:mb-6">
+            <h2 class="text-lg sm:text-xl font-bold text-white">{{ $t('results.data_preview', { count: Math.min(6, quotes.length) }) }}</h2>
           </div>
 
           <!-- Quote Cards -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div v-for="(quote, index) in quotes.slice(0, 6)" :key="index" class="bg-gray-700 rounded-lg p-6">
-              <div class="flex items-start space-x-4 mb-4">
-                <div v-if="quote.image_url" class="w-12 h-12 rounded-full overflow-hidden bg-gray-600">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <div v-for="(quote, index) in quotes.slice(0, 6)" :key="index" class="bg-gray-700 rounded-lg p-4 sm:p-6">
+              <div class="flex items-start space-x-3 sm:space-x-4 mb-3 sm:mb-4">
+                <div v-if="quote.image_url" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-gray-600 flex-shrink-0">
                   <img :src="quote.image_url" :alt="quote.author" class="w-full h-full object-cover">
                 </div>
-                <div v-else class="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center text-white font-bold">
+                <div v-else class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center text-white font-bold text-sm sm:text-base flex-shrink-0">
                   {{ quote.author.charAt(0) }}
                 </div>
-                <div>
-                  <div class="font-semibold text-white">{{ quote.author }}</div>
-                  <div class="text-gray-400 text-sm">{{ quote.topic }}</div>
+                <div class="min-w-0">
+                  <div class="font-semibold text-white text-sm sm:text-base truncate">{{ quote.author }}</div>
+                  <div class="text-gray-400 text-xs sm:text-sm truncate">{{ quote.topic }}</div>
                 </div>
               </div>
-              <blockquote class="text-gray-300 text-sm italic mb-4">
+              <blockquote class="text-gray-300 text-xs sm:text-sm italic mb-3 sm:mb-4 line-clamp-4">
                 "{{ quote.text }}"
               </blockquote>
               <div class="flex items-center justify-between">
                 <a :href="quote.quote_link" target="_blank" class="bg-green-600 text-green-100 px-2 py-1 rounded text-xs hover:bg-green-700">
                   {{ $t('results.buttons.view_quote') }}
                 </a>
-                <button @click="copyQuote(quote.text)" class="text-gray-400 hover:text-white">
+                <button @click="copyQuote(quote.text)" class="text-gray-400 hover:text-white p-1">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                   </svg>

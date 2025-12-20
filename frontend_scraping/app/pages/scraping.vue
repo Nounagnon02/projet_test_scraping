@@ -1,89 +1,89 @@
 <template>
   <div class="min-h-screen bg-gradient-to-br from-gray-900 via-green-900 to-gray-900">
     <!-- Header -->
-    <header class="flex items-center justify-between p-6">
+    <header class="flex items-center justify-between p-4 sm:p-6">
       <div class="flex items-center space-x-2">
-        <div class="text-green-400 text-2xl">💬</div>
-        <span class="text-xl font-bold text-white">QuoteScraper</span>
+        <div class="text-green-400 text-xl sm:text-2xl">💬</div>
+        <span class="text-base sm:text-xl font-bold text-white">QuoteScraper</span>
       </div>
-      <div class="flex items-center space-x-4">
-        <span class="flex items-center space-x-2 text-green-400 text-sm">
+      <div class="flex items-center space-x-2 sm:space-x-4">
+        <span class="hidden sm:flex items-center space-x-2 text-green-400 text-sm">
           <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
           <span>{{ backendStatus }}</span>
         </span>
         <LanguageSwitcher />
-        <button @click="navigateTo('/')" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-gray-600">
-          <span class="text-white">🏠</span>
+        <button @click="navigateTo('/')" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-gray-600">
+          <span class="text-white text-sm sm:text-base">🏠</span>
         </button>
       </div>
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-4xl mx-auto px-6 py-8">
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
       <!-- Title Section -->
-      <div class="mb-8">
-        <div class="flex items-center justify-between mb-4">
-          <h1 class="text-3xl font-bold text-white">Extraction de citations</h1>
+      <div class="mb-6 sm:mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0 mb-4">
+          <h1 class="text-xl sm:text-3xl font-bold text-white">Extraction de citations</h1>
           <div class="flex items-center space-x-2">
-            <span :class="statusBadgeClass" class="px-3 py-1 rounded-full text-sm font-medium">
+            <span :class="statusBadgeClass" class="px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium">
               {{ statusText }}
             </span>
           </div>
         </div>
-        <div class="flex items-center justify-between text-sm text-gray-400">
-          <span>{{ $t('scraping.topic_label') }}: {{ originalTopic }} <span class="text-gray-500">({{ topic }})</span></span>
-          <div class="text-right">
-            <div class="text-gray-400">Temps écoulé</div>
-            <div class="text-2xl font-mono text-white">{{ formattedTime }}</div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs sm:text-sm text-gray-400 gap-2 sm:gap-0">
+          <span class="truncate">{{ $t('scraping.topic_label') }}: {{ originalTopic }} <span class="text-gray-500">({{ topic }})</span></span>
+          <div class="text-left sm:text-right">
+            <div class="text-gray-400 text-xs">Temps écoulé</div>
+            <div class="text-xl sm:text-2xl font-mono text-white">{{ formattedTime }}</div>
           </div>
         </div>
       </div>
 
       <!-- URL Target -->
-      <div class="bg-gray-800 rounded-lg p-4 mb-6">
-        <div class="text-gray-400 text-sm mb-2">URL Cible</div>
-        <div class="flex items-center space-x-2">
-          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="bg-gray-800 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6">
+        <div class="text-gray-400 text-xs sm:text-sm mb-2">URL Cible</div>
+        <div class="flex items-center space-x-2 overflow-x-auto">
+          <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
           </svg>
-          <span class="text-green-400 font-mono text-sm">{{ targetUrl }}</span>
-          <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <span class="text-green-400 font-mono text-xs sm:text-sm whitespace-nowrap">{{ targetUrl }}</span>
+          <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
           </svg>
         </div>
       </div>
 
       <!-- Progress Section -->
-      <div class="bg-gray-800 rounded-lg p-6 mb-6">
+      <div class="bg-gray-800 rounded-lg p-4 sm:p-6 mb-4 sm:mb-6">
         <div class="mb-4">
-          <div class="flex items-center justify-between mb-2">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0 mb-3 sm:mb-2">
             <div>
-              <div class="text-white font-semibold">Progression</div>
-              <div class="text-gray-400 text-sm">{{ status?.progress || 0 }}/{{ status?.total || 0 }} citations</div>
+              <div class="text-white font-semibold text-sm sm:text-base">Progression</div>
+              <div class="text-gray-400 text-xs sm:text-sm">{{ status?.progress || 0 }}/{{ status?.total || 0 }} citations</div>
             </div>
-            <div class="text-4xl font-bold text-green-400">{{ progressPercentage }}%</div>
+            <div class="text-2xl sm:text-4xl font-bold text-green-400">{{ progressPercentage }}%</div>
           </div>
-          <div class="w-full bg-gray-700 rounded-full h-3">
-            <div class="bg-green-500 h-3 rounded-full transition-all duration-500" :style="{ width: progressPercentage + '%' }"></div>
+          <div class="w-full bg-gray-700 rounded-full h-2 sm:h-3">
+            <div class="bg-green-500 h-2 sm:h-3 rounded-full transition-all duration-500" :style="{ width: progressPercentage + '%' }"></div>
           </div>
         </div>
-        <div class="flex justify-between text-sm text-gray-400">
-          <span>0 CITATIONS</span>
+        <div class="flex justify-between text-xs sm:text-sm text-gray-400">
+          <span>0</span>
           <span>{{ status?.progress || 0 }} EXTRAITES</span>
-          <span>{{ status?.total || 0 }} CITATIONS</span>
+          <span>{{ status?.total || 0 }} TOTAL</span>
         </div>
       </div>
 
       <!-- Logs Section -->
-      <div class="bg-gray-800 rounded-lg p-4 mb-6">
-        <div class="flex items-center justify-between mb-4">
-          <div class="text-white font-semibold">LOGS SYSTÈME</div>
+      <div class="bg-gray-800 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6">
+        <div class="flex items-center justify-between mb-3 sm:mb-4">
+          <div class="text-white font-semibold text-sm sm:text-base">LOGS SYSTÈME</div>
         </div>
-        <div class="font-mono text-xs space-y-1 max-h-48 overflow-y-auto">
-          <div v-if="logs.length === 0" class="text-gray-500 italic text-center mt-32">
+        <div class="font-mono text-[10px] sm:text-xs space-y-1 max-h-32 sm:max-h-48 overflow-y-auto">
+          <div v-if="logs.length === 0" class="text-gray-500 italic text-center py-8 sm:mt-32">
             {{ $t('scraping.waiting_logs') }}
           </div>
-          <div v-for="(log, index) in logs" :key="index" class="text-gray-400">
+          <div v-for="(log, index) in logs" :key="index" class="text-gray-400 break-all">
             <span class="text-gray-500">[{{ log.time }}]</span>
             <span :class="log.type === 'success' ? 'text-green-400' : 'text-gray-300'"> {{ log.message }}</span>
           </div>
@@ -91,14 +91,14 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex justify-center space-x-4 mb-8 flex-wrap gap-4">
+      <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-6 sm:mb-8">
         <!-- Bouton Arrêter (visible pendant l'exécution) -->
         <button 
           v-if="status?.is_running"
           @click="stopScraping"
-          class="bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 flex items-center space-x-2"
+          class="bg-red-600 hover:bg-red-700 text-white font-medium py-2.5 sm:py-3 px-4 sm:px-8 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 text-sm sm:text-base"
         >
-          <span class="w-4 h-4 bg-white rounded-full"></span>
+          <span class="w-3 h-3 sm:w-4 sm:h-4 bg-white rounded-full"></span>
           <span>{{ $t('scraping.stop_button') }}</span>
         </button>
         
@@ -106,7 +106,7 @@
         <template v-else-if="status?.status === 'stopped' || status?.status === 'cancelled'">
           <button 
             @click="resumeScraping"
-            class="bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 flex items-center space-x-2"
+            class="bg-green-600 hover:bg-green-700 text-white font-medium py-2.5 sm:py-3 px-4 sm:px-8 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 text-sm sm:text-base"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
@@ -116,7 +116,7 @@
           </button>
           <button 
             @click="navigateTo(`/results?topic=${topic}&original=${originalTopic}`)"
-            class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 flex items-center space-x-2"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 sm:py-3 px-4 sm:px-8 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 text-sm sm:text-base"
           >
             <span>{{ $t('scraping.results_button') }}</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -129,7 +129,7 @@
         <button 
           v-else-if="status?.status === 'completed'"
           @click="navigateTo(`/results?topic=${topic}&original=${originalTopic}`)"
-          class="bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 flex items-center space-x-2"
+          class="bg-green-600 hover:bg-green-700 text-white font-medium py-2.5 sm:py-3 px-4 sm:px-8 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 text-sm sm:text-base"
         >
           <span>{{ $t('scraping.results_button') }}</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -139,36 +139,36 @@
       </div>
 
       <!-- Stats Cards -->
-      <div class="grid grid-cols-3 gap-4">
-        <div class="bg-gray-800 rounded-lg p-4 flex items-center space-x-3">
-          <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div class="bg-gray-800 rounded-lg p-3 sm:p-4 flex items-center space-x-3">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
             </svg>
           </div>
           <div>
-            <div class="text-gray-400 text-sm">Statut</div>
-            <div class="text-white text-lg font-bold">{{ status?.status || 'Inconnu' }}</div>
+            <div class="text-gray-400 text-xs sm:text-sm">Statut</div>
+            <div class="text-white text-base sm:text-lg font-bold">{{ status?.status || 'Inconnu' }}</div>
           </div>
         </div>
-        <div class="bg-gray-800 rounded-lg p-4 flex items-center space-x-3">
-          <div class="w-10 h-10 bg-yellow-600 rounded-lg flex items-center justify-center">
-            <span class="text-2xl">💬</span>
+        <div class="bg-gray-800 rounded-lg p-3 sm:p-4 flex items-center space-x-3">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 bg-yellow-600 rounded-lg flex items-center justify-center flex-shrink-0">
+            <span class="text-xl sm:text-2xl">💬</span>
           </div>
           <div>
-            <div class="text-gray-400 text-sm">Citations</div>
-            <div class="text-white text-lg font-bold">{{ status?.progress || 0 }}</div>
+            <div class="text-gray-400 text-xs sm:text-sm">Citations</div>
+            <div class="text-white text-base sm:text-lg font-bold">{{ status?.progress || 0 }}</div>
           </div>
         </div>
-        <div class="bg-gray-800 rounded-lg p-4 flex items-center space-x-3">
-          <div class="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="bg-gray-800 rounded-lg p-3 sm:p-4 flex items-center space-x-3">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 bg-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
             </svg>
           </div>
           <div>
-            <div class="text-gray-400 text-sm">Stockage</div>
-            <div class="text-white text-lg font-bold">Supabase</div>
+            <div class="text-gray-400 text-xs sm:text-sm">Stockage</div>
+            <div class="text-white text-base sm:text-lg font-bold">Supabase</div>
           </div>
         </div>
       </div>
