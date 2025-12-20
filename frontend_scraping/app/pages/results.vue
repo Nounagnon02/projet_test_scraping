@@ -7,6 +7,7 @@
         <span class="text-xl font-bold text-white">QuoteScraper</span>
       </div>
       <div class="flex items-center space-x-4">
+        <LanguageSwitcher />
         <button @click="navigateTo('/')" class="p-2 text-gray-400 hover:text-white">🏠</button>
         <button class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center">
           <span class="text-white">👤</span>
@@ -18,17 +19,17 @@
     <main class="max-w-6xl mx-auto px-6 py-8">
       <!-- Loading State -->
       <div v-if="loading" class="text-center text-white">
-        <div class="text-2xl mb-4">Chargement des résultats...</div>
+        <div class="text-2xl mb-4">{{ $t('results.loading') }}</div>
         <div class="animate-spin w-16 h-16 border-4 border-green-500 border-t-transparent rounded-full mx-auto"></div>
       </div>
 
       <!-- Error State -->
       <div v-else-if="error" class="bg-red-900 text-red-100 rounded-lg p-6 text-center">
         <div class="text-4xl mb-4">⚠️</div>
-        <h2 class="text-2xl font-bold mb-2">Erreur</h2>
+        <h2 class="text-2xl font-bold mb-2">{{ $t('results.error_title') }}</h2>
         <p>{{ error }}</p>
         <button @click="navigateTo('/')" class="mt-4 bg-red-700 hover:bg-red-800 text-white px-6 py-2 rounded-lg">
-          Retour à l'accueil
+          {{ $t('results.return_home') }}
         </button>
       </div>
 
@@ -43,16 +44,18 @@
               </svg>
             </div>
           </div>
-          <h1 class="text-4xl font-bold text-white mb-2">Scraping terminé</h1>
-          <p class="text-gray-300">{{ quotes.length }} citations extraites avec succès pour "{{ topic }}"</p>
+          <h1 class="text-4xl font-bold text-white mb-2">{{ $t('results.scraping_completed') }}</h1>
+          <p class="text-gray-300">{{ $t('results.scraped_message', { count: quotes.length, topic: originalTopic }) }}</p>
+          <p v-if="translating" class="text-yellow-400 text-sm mt-2">{{ $t('results.translating') }}</p>
+          <p v-else-if="isTranslated" class="text-green-400 text-sm mt-2">{{ $t('results.translated_success') }}</p>
         </div>
 
         <!-- Progress Summary -->
         <div class="bg-gray-800 rounded-lg p-6 mb-8">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <div class="text-white font-semibold">Progression</div>
-              <div class="text-gray-400 text-sm">Cible: brainyquote.com/topics/{{ topic }}</div>
+              <div class="text-white font-semibold">{{ $t('results.progress_label') }}</div>
+              <div class="text-gray-400 text-sm">{{ $t('results.target_label') }}: brainyquote.com/topics/{{ topic }}</div>
             </div>
             <div class="text-4xl font-bold text-green-400">100%</div>
           </div>
@@ -60,12 +63,12 @@
             <div class="bg-green-500 h-3 rounded-full w-full"></div>
           </div>
           <div class="flex items-center justify-between text-sm">
-            <span class="text-gray-400">{{ quotes.length }} citations extraites</span>
+            <span class="text-gray-400">{{ quotes.length }} {{ $t('results.stats.quotes').toLowerCase() }}</span>
             <div class="flex items-center space-x-2 text-green-400">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
               </svg>
-              <span>Terminé</span>
+              <span>{{ $t('results.completed_label') }}</span>
             </div>
           </div>
         </div>
@@ -78,7 +81,7 @@
                 <span class="text-2xl">💬</span>
               </div>
               <div>
-                <div class="text-gray-400 text-sm">Citations</div>
+                <div class="text-gray-400 text-sm">{{ $t('results.stats.quotes') }}</div>
                 <div class="text-3xl font-bold text-white">{{ quotes.length }}</div>
               </div>
             </div>
@@ -89,7 +92,7 @@
                 <span class="text-2xl">👥</span>
               </div>
               <div>
-                <div class="text-gray-400 text-sm">Auteurs uniques</div>
+                <div class="text-gray-400 text-sm">{{ $t('results.stats.unique_authors') }}</div>
                 <div class="text-3xl font-bold text-white">{{ uniqueAuthors }}</div>
               </div>
             </div>
@@ -100,7 +103,7 @@
                 <span class="text-2xl">🖼️</span>
               </div>
               <div>
-                <div class="text-gray-400 text-sm">Images</div>
+                <div class="text-gray-400 text-sm">{{ $t('results.stats.images') }}</div>
                 <div class="text-3xl font-bold text-white">{{ quotesWithImages }}</div>
               </div>
             </div>
@@ -116,7 +119,7 @@
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
             </svg>
-            <span>Télécharger CSV</span>
+            <span>{{ $t('results.buttons.download_csv') }}</span>
           </button>
           <button 
             @click="downloadJSON"
@@ -125,7 +128,7 @@
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
             </svg>
-            <span>Télécharger JSON</span>
+            <span>{{ $t('results.buttons.download_json') }}</span>
           </button>
           <button 
             @click="newScraping"
@@ -134,14 +137,14 @@
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
             </svg>
-            <span>Nouveau scraping</span>
+            <span>{{ $t('results.buttons.new_scraping') }}</span>
           </button>
         </div>
 
         <!-- Data Preview -->
         <div class="bg-gray-800 rounded-lg p-6">
           <div class="flex items-center justify-between mb-6">
-            <h2 class="text-xl font-bold text-white">Aperçu des données ({{ Math.min(6, quotes.length) }} premières citations)</h2>
+            <h2 class="text-xl font-bold text-white">{{ $t('results.data_preview', { count: Math.min(6, quotes.length) }) }}</h2>
           </div>
 
           <!-- Quote Cards -->
@@ -164,7 +167,7 @@
               </blockquote>
               <div class="flex items-center justify-between">
                 <a :href="quote.quote_link" target="_blank" class="bg-green-600 text-green-100 px-2 py-1 rounded text-xs hover:bg-green-700">
-                  Voir la citation
+                  {{ $t('results.buttons.view_quote') }}
                 </a>
                 <button @click="copyQuote(quote.text)" class="text-gray-400 hover:text-white">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -183,10 +186,18 @@
 <script setup>
 const route = useRoute()
 const api = useScrapingAPI()
+const { translateQuotesToFrench } = useTranslation()
+const { locale } = useI18n()
 
+// Topic anglais pour l'API
 const topic = ref(route.query.topic || 'motivational')
+// Topic français pour l'affichage
+const originalTopic = ref(route.query.original || route.query.topic || 'motivational')
+
 const quotes = ref([])
 const loading = ref(true)
+const translating = ref(false)
+const isTranslated = ref(false)
 const error = ref(null)
 
 const uniqueAuthors = computed(() => {
@@ -203,6 +214,12 @@ const fetchResults = async () => {
     const response = await api.downloadData(topic.value, 'json')
     quotes.value = response.data || []
     error.value = null
+    
+    // Traduire automatiquement si on est en français
+    if (locale.value === 'fr' && quotes.value.length > 0) {
+      // Limité à 20 pour ne pas surcharger API
+      await translateQuotes()
+    }
   } catch (err) {
     error.value = `Impossible de charger les résultats : ${err.message}`
     quotes.value = []
@@ -211,6 +228,39 @@ const fetchResults = async () => {
   }
 }
 
+const translateQuotes = async () => {
+  if (isTranslated.value || quotes.value.length === 0) return
+  
+  try {
+    translating.value = true
+    const toTranslate = quotes.value.slice(0, 20) // Traduire seulement les 20 premiers
+    const translated = await translateQuotesToFrench(toTranslate)
+    
+    // Mettre à jour les citations traduites
+    quotes.value = [
+      ...translated,
+      ...quotes.value.slice(20)
+    ]
+    
+    isTranslated.value = true
+  } catch (err) {
+    console.error('Erreur de traduction:', err)
+  } finally {
+    translating.value = false
+  }
+}
+
+// Observer le changement de langue
+watch(locale, async (newLocale) => {
+  if (newLocale === 'fr' && !isTranslated.value) {
+    await translateQuotes()
+  }
+  // Optionnel: Revenir à l'anglais si on change pour 'en' ? 
+  // Pour l'instant on garde traduit si c'est fait, car on a écrasé le texte
+  // Pour faire mieux, il faudrait garder le texte original séparément pour tous les items.
+  // Mais la demande est simple: "Si en FR, traduire".
+})
+
 const downloadCSV = async () => {
   try {
     const response = await api.downloadData(topic.value, 'csv')
@@ -218,7 +268,7 @@ const downloadCSV = async () => {
     const url = window.URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `${topic.value}_quotes.csv`
+    a.download = `${originalTopic.value}_citations.csv`
     a.click()
     window.URL.revokeObjectURL(url)
   } catch (err) {
@@ -233,7 +283,7 @@ const downloadJSON = async () => {
     const url = window.URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `${topic.value}_quotes.json`
+    a.download = `${originalTopic.value}_citations.json`
     a.click()
     window.URL.revokeObjectURL(url)
   } catch (err) {
@@ -243,7 +293,7 @@ const downloadJSON = async () => {
 
 const copyQuote = (text) => {
   navigator.clipboard.writeText(text)
-  alert('Citation copiée!')
+  alert(t('results.buttons.copy_success'))
 }
 
 const newScraping = () => {

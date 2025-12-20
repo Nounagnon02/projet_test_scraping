@@ -1,0 +1,73 @@
+{
+    "home": {
+        "system_ready": "SYSTEM READY",
+        "title_prefix": "Extract wisdom from",
+        "title_suffix": "BrainyQuote",
+        "subtitle": "Enter a topic, author, or paste a URL below to calculate structured quotes instantly.",
+        "placeholder": "Search for 'Success' or paste a URL...",
+        "start_button": "Start Scraping →",
+        "trending_label": "TRENDING:",
+        "trending": {
+            "success": "Success",
+            "life": "Life",
+            "motivation": "Motivation",
+            "love": "Love"
+        },
+        "code_preview": {
+            "header": "Waiting for input stream...",
+            "citations": "quotes",
+            "auteurs": "authors",
+            "categories": "categories",
+            "metadata": "metadata",
+            "source": "source",
+            "extracted_at": "extracted_at",
+            "total_quotes": "total_quotes"
+        },
+        "footer": {
+            "rights": "© 2025 Quote Scraper. All rights reserved.",
+            "privacy": "Privacy Policy",
+            "terms": "Terms of Service",
+            "api_docs": "API Docs"
+        }
+    },
+    "scraping": {
+        "status_title": "Scraping Status",
+        "initializing": "Initializing...",
+        "time_elapsed": "Time Elapsed",
+        "logs_title": "Activity Logs",
+        "waiting_logs": "Waiting for logs...",
+        "stats": {
+            "quotes": "Quotes",
+            "storage": "Storage"
+        },
+        "topic_label": "Topic",
+        "stop_button": "Stop",
+        "resume_button": "Resume",
+        "results_button": "View Results"
+    },
+    "results": {
+        "loading": "Loading results...",
+        "error_title": "Error",
+        "return_home": "Return to Home",
+        "scraping_completed": "Scraping Completed",
+        "scraped_message": "{count} quotes successfully extracted for \"{topic}\"",
+        "translating": "🔄 Translating...",
+        "translated_success": "✅ Quotes translated to French",
+        "progress_label": "Progress",
+        "target_label": "Target",
+        "completed_label": "Completed",
+        "stats": {
+            "quotes": "Quotes",
+            "unique_authors": "Unique Authors",
+            "images": "Images"
+        },
+        "buttons": {
+            "download_csv": "Download CSV",
+            "download_json": "Download JSON",
+            "new_scraping": "New Scraping",
+            "view_quote": "View Quote",
+            "copy_success": "Quote copied!"
+        },
+        "data_preview": "Data Preview (First {count} quotes)"
+    }
+}

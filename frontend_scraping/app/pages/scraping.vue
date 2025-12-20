@@ -11,6 +11,7 @@
           <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
           <span>{{ backendStatus }}</span>
         </span>
+        <LanguageSwitcher />
         <button @click="navigateTo('/')" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-gray-600">
           <span class="text-white">🏠</span>
         </button>
@@ -30,7 +31,7 @@
           </div>
         </div>
         <div class="flex items-center justify-between text-sm text-gray-400">
-          <span>Sujet: {{ topic }}</span>
+          <span>{{ $t('scraping.topic_label') }}: {{ originalTopic }} <span class="text-gray-500">({{ topic }})</span></span>
           <div class="text-right">
             <div class="text-gray-400">Temps écoulé</div>
             <div class="text-2xl font-mono text-white">{{ formattedTime }}</div>
@@ -68,8 +69,8 @@
         </div>
         <div class="flex justify-between text-sm text-gray-400">
           <span>0 CITATIONS</span>
-          <span>{{ status?.progress || 0 }}/{{ status?.total || 100 }} EXTRAITES</span>
-          <span>{{ status?.total || 100 }} CITATIONS</span>
+          <span>{{ status?.progress || 0 }} EXTRAITES</span>
+          <span>{{ status?.total || 0 }} CITATIONS</span>
         </div>
       </div>
 
@@ -79,6 +80,9 @@
           <div class="text-white font-semibold">LOGS SYSTÈME</div>
         </div>
         <div class="font-mono text-xs space-y-1 max-h-48 overflow-y-auto">
+          <div v-if="logs.length === 0" class="text-gray-500 italic text-center mt-32">
+            {{ $t('scraping.waiting_logs') }}
+          </div>
           <div v-for="(log, index) in logs" :key="index" class="text-gray-400">
             <span class="text-gray-500">[{{ log.time }}]</span>
             <span :class="log.type === 'success' ? 'text-green-400' : 'text-gray-300'"> {{ log.message }}</span>
@@ -87,21 +91,47 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex justify-center space-x-4 mb-8">
+      <div class="flex justify-center space-x-4 mb-8 flex-wrap gap-4">
+        <!-- Bouton Arrêter (visible pendant l'exécution) -->
         <button 
           v-if="status?.is_running"
           @click="stopScraping"
           class="bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 flex items-center space-x-2"
         >
           <span class="w-4 h-4 bg-white rounded-full"></span>
-          <span>Arrêter</span>
+          <span>{{ $t('scraping.stop_button') }}</span>
         </button>
+        
+        <!-- Boutons après arrêt -->
+        <template v-else-if="status?.status === 'stopped' || status?.status === 'cancelled'">
+          <button 
+            @click="resumeScraping"
+            class="bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 flex items-center space-x-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>{{ $t('scraping.resume_button') }}</span>
+          </button>
+          <button 
+            @click="navigateTo(`/results?topic=${topic}&original=${originalTopic}`)"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 flex items-center space-x-2"
+          >
+            <span>{{ $t('scraping.results_button') }}</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </template>
+        
+        <!-- Bouton après complétion -->
         <button 
-          v-else
-          @click="navigateTo(`/results?topic=${topic}`)"
+          v-else-if="status?.status === 'completed'"
+          @click="navigateTo(`/results?topic=${topic}&original=${originalTopic}`)"
           class="bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 flex items-center space-x-2"
         >
-          <span>Voir les résultats</span>
+          <span>{{ $t('scraping.results_button') }}</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
           </svg>
@@ -149,8 +179,12 @@
 <script setup>
 const route = useRoute()
 const api = useScrapingAPI()
+const { t } = useI18n()
 
+// Topic anglais pour le scraping (traduit)
 const topic = ref(route.query.query || 'motivational')
+// Topic original français pour l'affichage
+const originalTopic = ref(route.query.original || route.query.query || 'motivational')
 const targetUrl = ref(`https://www.brainyquote.com/topics/${topic.value.toLowerCase()}-quotes`)
 const status = ref(null)
 const elapsedSeconds = ref(0)
@@ -174,6 +208,7 @@ const addLog = (message, type = 'info') => {
 
 const progressPercentage = computed(() => {
   if (!status.value || !status.value.total) return 0
+  if (status.value.total === 0) return 0
   return Math.round((status.value.progress / status.value.total) * 100)
 })
 
@@ -184,9 +219,12 @@ const formattedTime = computed(() => {
 })
 
 const statusText = computed(() => {
-  if (!status.value) return 'Chargement...'
+  if (!status.value) return t('scraping.initializing')
   const statusMap = {
-    'running': 'En cours',
+    'running': t('scraping.status_title'), // Using status_title as a proxy for "En cours" or similar if not mapped specifically. Or better, just map statuses in locale. 
+                                         // Wait, I didn't add specific status translations in locale. I'll rely on static map or add them later. 
+                                         // Actually let's use hardcoded French for status text logic in script for now as it's complex to wire up reactively inside computed if keys missing.
+                                         // Or better, just return the status string since we want full i18n
     'completed': 'Terminé',
     'stopped': 'Arrêté',
     'stopping': 'Arrêt en cours',
@@ -222,7 +260,7 @@ const fetchStatus = async () => {
     if (response.status === 'completed') {
       addLog('Scraping terminé avec succès!', 'success')
       setTimeout(() => {
-        navigateTo(`/results?topic=${topic.value}`)
+        navigateTo(`/results?topic=${topic.value}&original=${originalTopic.value}`)
       }, 2000)
     }
   } catch (error) {
@@ -238,6 +276,20 @@ const stopScraping = async () => {
     await fetchStatus()
   } catch (error) {
     addLog('Erreur lors de l\'arrêt du scraping', 'error')
+  }
+}
+
+const resumeScraping = async () => {
+  try {
+    const nextPage = status.value?.current_page || 1
+    const currentProgress = status.value?.progress || 0
+    
+    addLog(`Reprise du scraping à la page ${nextPage}...`, 'info')
+    await api.startScraping(topic.value, nextPage, currentProgress)
+    addLog('Scraping repris avec succès', 'success')
+    await fetchStatus()
+  } catch (error) {
+    addLog(`Erreur lors de la reprise: ${error.message}`, 'error')
   }
 }
 

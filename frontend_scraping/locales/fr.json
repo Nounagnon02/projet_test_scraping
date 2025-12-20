@@ -1,0 +1,73 @@
+{
+    "home": {
+        "system_ready": "SYSTÈME PRÊT",
+        "title_prefix": "Extraire la sagesse de",
+        "title_suffix": "BrainyQuote",
+        "subtitle": "Entrez un sujet, un auteur, ou collez une URL directe ci-dessous pour extraire des citations structurées instantanément.",
+        "placeholder": "Rechercher 'Succès' ou coller une URL...",
+        "start_button": "Démarrer le scraping →",
+        "trending_label": "TENDANCES :",
+        "trending": {
+            "success": "Succès",
+            "life": "Vie",
+            "motivation": "Motivation",
+            "love": "Amour"
+        },
+        "code_preview": {
+            "header": "En attente de données...",
+            "citations": "citations",
+            "auteurs": "auteurs",
+            "categories": "categories",
+            "metadata": "metadata",
+            "source": "source",
+            "extracted_at": "extrait_le",
+            "total_quotes": "total_citations"
+        },
+        "footer": {
+            "rights": "© 2025 Quote Scraper. Tous droits réservés.",
+            "privacy": "Politique de confidentialité",
+            "terms": "Conditions d'utilisation",
+            "api_docs": "Documentation API"
+        }
+    },
+    "scraping": {
+        "status_title": "État du scraping",
+        "initializing": "Initialisation...",
+        "time_elapsed": "Temps écoulé",
+        "logs_title": "Journaux d'activité",
+        "waiting_logs": "En attente des journaux...",
+        "stats": {
+            "quotes": "Citations",
+            "storage": "Stockage"
+        },
+        "topic_label": "Sujet",
+        "stop_button": "Arrêter",
+        "resume_button": "Reprendre",
+        "results_button": "Voir les résultats"
+    },
+    "results": {
+        "loading": "Chargement des résultats...",
+        "error_title": "Erreur",
+        "return_home": "Retour à l'accueil",
+        "scraping_completed": "Scraping terminé",
+        "scraped_message": "{count} citations extraites avec succès pour \"{topic}\"",
+        "translating": "Traduction en cours...",
+        "translated_success": "Citations traduites en français",
+        "progress_label": "Progression",
+        "target_label": "Cible",
+        "completed_label": "Terminé",
+        "stats": {
+            "quotes": "Citations",
+            "unique_authors": "Auteurs uniques",
+            "images": "Images"
+        },
+        "buttons": {
+            "download_csv": "Télécharger CSV",
+            "download_json": "Télécharger JSON",
+            "new_scraping": "Nouveau scraping",
+            "view_quote": "Voir la citation",
+            "copy_success": "Citation copiée!"
+        },
+        "data_preview": "Aperçu des données ({count} premières citations)"
+    }
+}

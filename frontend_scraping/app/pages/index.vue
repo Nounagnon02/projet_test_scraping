@@ -1,46 +1,44 @@
 <template>
-  <div class="container">
-    <!-- Header -->
+  <div class="min-h-screen bg-gradient-to-br from-gray-900 via-green-900 to-gray-900 relative pb-20 font-sans text-white">
+    <!-- En-tête -->
     <header class="header">
       <div class="logo">
         <span class="icon">💬</span>
         <span class="title">QuoteScraper</span>
       </div>
       <div class="nav-buttons">
-        <button>⚙️</button>
-        <button>📤</button>
+        <LanguageSwitcher />
         <button>👤</button>
       </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- Contenu Principal -->
     <main class="main">
-      <!-- Status Badge -->
+      <!-- Badge de Statut -->
       <div class="status-badge">
-        SYSTEM READY
+        {{ $t('home.system_ready') }}
       </div>
 
-      <!-- Title -->
+      <!-- Titre -->
       <div class="title-section">
         <h1 class="main-title">
-          Extract wisdom from
+          {{ $t('home.title_prefix') }}
         </h1>
         <h1 class="main-title green">
-          BrainyQuote
+          {{ $t('home.title_suffix') }}
         </h1>
         <p class="subtitle">
-          Enter a topic, author, or paste a direct URL below to begin
-          extracting structured quotes instantly.
+          {{ $t('home.subtitle') }}
         </p>
       </div>
 
-      <!-- Search Form -->
+      <!-- Formulaire de Recherche -->
       <div class="search-section">
         <div class="search-container">
           <input 
             v-model="searchQuery"
             type="text" 
-            placeholder="Search for 'Success' or paste a URL..."
+            :placeholder="$t('home.placeholder')"
             class="search-input"
           >
         </div>
@@ -48,45 +46,44 @@
           @click="startScraping"
           class="start-button"
         >
-          Démarrer →
+          {{ $t('home.start_button') }}
         </button>
       </div>
 
-      <!-- Trending Topics -->
+      <!-- Sujets Tendance -->
       <div class="trending">
-        <span class="trending-label">TRENDING:</span>
-        <button v-for="topic in trendingTopics" :key="topic" 
-                @click="searchQuery = topic"
+        <span class="trending-label">{{ $t('home.trending_label') }}</span>
+        <button v-for="(label, key) in trendingTopics" :key="key" 
+                @click="searchQuery = label"
                 class="trending-button">
-          {{ topic }}
+          {{ label }}
         </button>
       </div>
 
-      <!-- Code Preview -->
+      <!-- Aperçu du Code -->
       <div class="code-preview">
-        <div class="code-header">Waiting for input stream...</div>
+        <div class="code-header">{{ $t('home.code_preview.header') }}</div>
         <div class="code-content">
           <div>module.exports = {</div>
-          <div class="indent">quotes: [],</div>
-          <div class="indent">authors: [],</div>
-          <div class="indent">categories: [],</div>
-          <div class="indent">metadata: {</div>
-          <div class="indent-2">source: "brainyquote.com",</div>
-          <div class="indent-2">extracted_at: null,</div>
-          <div class="indent-2">total_quotes: 0</div>
+          <div class="indent">{{ $t('home.code_preview.citations') }}: [],</div>
+          <div class="indent">{{ $t('home.code_preview.auteurs') }}: [],</div>
+          <div class="indent">{{ $t('home.code_preview.categories') }}: [],</div>
+          <div class="indent">{{ $t('home.code_preview.metadata') }}: {</div>
+          <div class="indent-2">{{ $t('home.code_preview.source') }}: "brainyquote.com",</div>
+          <div class="indent-2">{{ $t('home.code_preview.extracted_at') }}: null,</div>
+          <div class="indent-2">{{ $t('home.code_preview.total_quotes') }}: 0</div>
           <div class="indent">}</div>
           <div>};</div>
         </div>
       </div>
     </main>
 
-    <!-- Footer -->
+    <!-- Pied de Page -->
     <footer class="footer">
-      <div>© 2024 Quote Scraper. All rights reserved.</div>
+      <div>{{ $t('home.footer.rights') }}</div>
       <div class="footer-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
-        <a href="#">API Docs</a>
+        <a href="#">{{ $t('home.footer.privacy') }}</a>
+        <a href="#">{{ $t('home.footer.terms') }}</a>
       </div>
       <div>
         <span>⭐</span>
@@ -97,30 +94,35 @@
 </template>
 
 <script setup>
+const { translateTopicToEnglish } = useTranslation()
+const { t } = useI18n()
+
 const searchQuery = ref('')
-const trendingTopics = ['Success', 'Life', 'Innovation', 'Technology']
+const trendingTopics = computed(() => ({
+  success: t('home.trending.success'),
+  life: t('home.trending.life'),
+  motivation: t('home.trending.motivation'),
+  love: t('home.trending.love')
+}))
 
 const startScraping = () => {
   if (searchQuery.value.trim()) {
-    navigateTo(`/scraping?query=${encodeURIComponent(searchQuery.value)}`)
+    // Traduire le sujet français en anglais pour le scraping
+    const englishTopic = translateTopicToEnglish(searchQuery.value)
+    // Passer le sujet original français et le sujet traduit
+    navigateTo(`/scraping?query=${encodeURIComponent(englishTopic)}&original=${encodeURIComponent(searchQuery.value)}`)
   }
 }
 </script>
 
 <style scoped>
-.container {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #1f2937 0%, #065f46 50%, #1f2937 100%);
-  color: white;
-  font-family: system-ui, -apple-system, sans-serif;
-  position: relative;
-}
+
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem;
+  padding: 1rem;
 }
 
 .logo {
@@ -141,7 +143,7 @@ const startScraping = () => {
 
 .nav-buttons {
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem;
 }
 
 .nav-buttons button {
@@ -161,8 +163,8 @@ const startScraping = () => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 5rem 1.5rem;
-  gap: 2rem;
+  padding: 2rem 1rem;
+  gap: 1.5rem;
 }
 
 .status-badge {
@@ -170,18 +172,20 @@ const startScraping = () => {
   color: #d1fae5;
   padding: 0.5rem 1rem;
   border-radius: 9999px;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
 .title-section {
   text-align: center;
+  padding: 0 1rem;
 }
 
 .main-title {
-  font-size: 3rem;
+  font-size: 1.75rem;
   font-weight: bold;
-  margin: 0 0 1rem 0;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
 }
 
 .main-title.green {
@@ -190,14 +194,16 @@ const startScraping = () => {
 
 .subtitle {
   color: #d1d5db;
-  font-size: 1.125rem;
+  font-size: 0.9rem;
   max-width: 28rem;
-  margin: 0;
+  margin: 0 auto;
 }
 
 .search-section {
   width: 100%;
   max-width: 32rem;
+  padding: 0 1rem;
+  box-sizing: border-box;
 }
 
 .search-container {
@@ -207,7 +213,7 @@ const startScraping = () => {
 
 .search-input {
   width: 100%;
-  padding: 1rem 1rem 1rem 1rem;
+  padding: 1rem;
   background: #374151;
   border: 1px solid #4b5563;
   border-radius: 0.5rem;
@@ -236,6 +242,7 @@ const startScraping = () => {
   cursor: pointer;
   transition: background-color 0.2s;
   width: 100%;
+  font-size: 1rem;
 }
 
 .start-button:hover {
@@ -247,12 +254,16 @@ const startScraping = () => {
   flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
 }
 
 .trending-label {
   color: #9ca3af;
-  font-size: 0.875rem;
-  margin-right: 1rem;
+  font-size: 0.75rem;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 0.25rem;
 }
 
 .trending-button {
@@ -261,7 +272,7 @@ const startScraping = () => {
   border: none;
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   cursor: pointer;
   transition: background-color 0.2s;
 }
@@ -275,9 +286,12 @@ const startScraping = () => {
   max-width: 56rem;
   background: #374151;
   border-radius: 0.5rem;
-  padding: 1.5rem;
+  padding: 1rem;
   font-family: 'Courier New', monospace;
-  font-size: 0.875rem;
+  font-size: 0.7rem;
+  margin: 0 1rem;
+  box-sizing: border-box;
+  overflow-x: auto;
 }
 
 .code-header {
@@ -302,17 +316,21 @@ const startScraping = () => {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 1.5rem;
+  padding: 1rem;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  font-size: 0.875rem;
+  gap: 0.5rem;
+  font-size: 0.75rem;
   color: #9ca3af;
+  text-align: center;
 }
 
 .footer-links {
   display: flex;
   gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .footer-links a {
@@ -322,5 +340,70 @@ const startScraping = () => {
 
 .footer-links a:hover {
   color: white;
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  .header {
+    padding: 1.5rem;
+  }
+  
+  .main {
+    padding: 3rem 1.5rem;
+    gap: 2rem;
+  }
+  
+  .main-title {
+    font-size: 2.5rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+  
+  .status-badge {
+    font-size: 0.875rem;
+  }
+  
+  .trending-label {
+    width: auto;
+    font-size: 0.875rem;
+    margin-right: 1rem;
+    margin-bottom: 0;
+  }
+  
+  .trending-button {
+    font-size: 0.875rem;
+  }
+  
+  .code-preview {
+    padding: 1.5rem;
+    font-size: 0.875rem;
+  }
+  
+  .footer {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1.5rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .main {
+    padding: 5rem 1.5rem;
+  }
+  
+  .main-title {
+    font-size: 3rem;
+  }
+  
+  .subtitle {
+    font-size: 1.125rem;
+  }
+  
+  .nav-buttons {
+    gap: 1rem;
+  }
 }
 </style>

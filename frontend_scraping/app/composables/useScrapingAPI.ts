@@ -1,7 +1,7 @@
 export const useScrapingAPI = () => {
   const baseURL = 'http://localhost:8000/api/scraper'
 
-  const startScraping = async (topic: string) => {
+  const startScraping = async (topic: string, startPage: number = 1, resumeProgress: number = 0) => {
     try {
       const response = await $fetch(`${baseURL}/start`, {
         method: 'POST',
@@ -9,7 +9,9 @@ export const useScrapingAPI = () => {
           'Content-Type': 'application/json'
         },
         body: {
-          topic
+          topic,
+          start_page: startPage,
+          resume_progress: resumeProgress
         }
       })
       return response
