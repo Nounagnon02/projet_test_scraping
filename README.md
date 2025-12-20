@@ -26,6 +26,16 @@ Ce projet est une solution complète de web scraping permettant d'extraire des c
 
 ---
 
+## 📚 Documentation
+
+Ce README donne un aperçu général du projet. Pour des instructions détaillées sur chaque composant :
+
+- **[📖 Documentation Backend](backend_scraping/README.md)** - Installation, API, déploiement Render
+- **[📖 Documentation Frontend](frontend_scraping/README.md)** - Interface, i18n, déploiement Vercel
+
+
+---
+
 ## 🏗️ Architecture du Projet
 
 Le projet est divisé en deux parties distinctes :
