@@ -7,7 +7,8 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiUrl: process.env.NUXT_PUBLIC_API_URL || 'http://localhost:8000/api/scraper'
+      // En production: utilise la variable d'env, sinon fallback sur localhost pour le dev
+      apiUrl: process.env.NUXT_PUBLIC_API_URL || 'https://projet-test-scraping-2.onrender.com/api/scraper'
     }
   },
 
@@ -38,6 +39,6 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    preset: 'node-server'
+    preset: 'vercel'
   }
 })

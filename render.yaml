@@ -1,17 +1,19 @@
 services:
   - type: web
-    name: quote-scraper-backend
+    name: projet-test-scraping-2
     env: docker
     dockerfilePath: ./backend_scraping/Dockerfile
     dockerContext: ./backend_scraping
     envVars:
+      # Secrets à configurer manuellement dans le dashboard Render
       - key: SUPABASE_URL
-        value: https://gjueqbxfntdylocegqfu.supabase.co
+        sync: false  # Configurer dans Render Dashboard > Environment
       - key: SUPABASE_KEY
-        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdqdWVxYnhmbnRkeWxvY2VncWZ1Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2NjE1ODM4MCwiZXhwIjoyMDgxNzM0MzgwfQ.5fpM340kIk7lMGdV27Xo0JdppSXAO_fF0-wjkUAgQhM
+        sync: false  # Configurer dans Render Dashboard > Environment
       - key: SUPABASE_SERVICE_ROLE_KEY
-        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdqdWVxYnhmbnRkeWxvY2VncWZ1Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2NjE1ODM4MCwiZXhwIjoyMDgxNzM0MzgwfQ.5fpM340kIk7lMGdV27Xo0JdppSXAO_fF0-wjkUAgQhM
+        sync: false  # Configurer dans Render Dashboard > Environment
+      # Variables non-sensibles
       - key: PLAYWRIGHT_BROWSERS_PATH
         value: /ms-playwright
       - key: PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS
-        value: true
+        value: "true"

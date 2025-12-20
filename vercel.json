@@ -1,0 +1,10 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": "nuxtjs",
+    "buildCommand": "cd frontend_scraping && npm install && npm run build",
+    "outputDirectory": "frontend_scraping/.output",
+    "installCommand": "echo 'Install handled in build'",
+    "env": {
+        "NUXT_PUBLIC_API_URL": "https://projet-test-scraping-2.onrender.com/api/scraper"
+    }
+}

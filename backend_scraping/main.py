@@ -9,16 +9,16 @@ load_dotenv()
 app = FastAPI(title="Quote Scraper API", version="1.0.0")
 
 # Configuration CORS pour le frontend Nuxt
+# Utilisation de allow_origin_regex pour supporter les wildcards Vercel/Render
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000", 
         "http://localhost:3001",
         "https://projettestscraping.vercel.app",
-        "https://projet-test-scraping.onrender.com",
-        "https://*.vercel.app",
-        "https://*.render.com"
+        "https://projet-test-scraping-2.onrender.com",
     ],
+    allow_origin_regex=r"https://.*\.(vercel\.app|onrender\.com)",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
