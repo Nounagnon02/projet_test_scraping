@@ -8,19 +8,10 @@ services:
       - key: SUPABASE_URL
         value: https://gjueqbxfntdylocegqfu.supabase.co
       - key: SUPABASE_KEY
-        sync: false
+        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdqdWVxYnhmbnRkeWxvY2VncWZ1Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2NjE1ODM4MCwiZXhwIjoyMDgxNzM0MzgwfQ.5fpM340kIk7lMGdV27Xo0JdppSXAO_fF0-wjkUAgQhM
       - key: SUPABASE_SERVICE_ROLE_KEY
-        sync: false
+        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdqdWVxYnhmbnRkeWxvY2VncWZ1Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2NjE1ODM4MCwiZXhwIjoyMDgxNzM0MzgwfQ.5fpM340kIk7lMGdV27Xo0JdppSXAO_fF0-wjkUAgQhM
       - key: PLAYWRIGHT_BROWSERS_PATH
         value: /ms-playwright
       - key: PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS
         value: true
-    
-  - type: web
-    name: quote-scraper-frontend
-    env: docker
-    dockerfilePath: ./frontend_scraping/Dockerfile
-    dockerContext: ./frontend_scraping
-    envVars:
-      - key: NUXT_PUBLIC_API_BASE
-        value: https://quote-scraper-backend.onrender.com

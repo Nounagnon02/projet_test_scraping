@@ -5,6 +5,7 @@ FROM python:3.11-slim
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 ENV PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true
 ENV PYTHONUNBUFFERED=1
+ENV PATH="/home/app/.local/bin:$PATH"
 
 # Installation des dépendances système pour Playwright
 RUN apt-get update && apt-get install -y \
@@ -43,8 +44,8 @@ COPY --chown=app:app requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Installer Playwright et les navigateurs
-RUN playwright install chromium
-RUN playwright install-deps chromium
+RUN python -m playwright install chromium
+RUN python -m playwright install-deps chromium
 
 # Copier le code de l'application
 COPY --chown=app:app . .

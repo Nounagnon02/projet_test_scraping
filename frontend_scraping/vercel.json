@@ -2,5 +2,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": ".output/public",
   "framework": "nuxtjs",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "env": {
+    "NUXT_PUBLIC_API_URL": "https://projet-test-scraping-2.onrender.com/api/scraper"
+  }
 }
