@@ -2,7 +2,7 @@
 FROM python:3.11-slim
 
 # Variables d'environnement pour Playwright
-ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+ENV PLAYWRIGHT_BROWSERS_PATH=/home/app/ms-playwright
 ENV PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true
 ENV PYTHONUNBUFFERED=1
 ENV PATH="/home/app/.local/bin:$PATH"
@@ -37,6 +37,9 @@ RUN useradd --create-home --shell /bin/bash app
 USER app
 WORKDIR /home/app
 
+# Créer le dossier pour Playwright
+RUN mkdir -p /home/app/ms-playwright
+
 # Copier les requirements
 COPY --chown=app:app requirements.txt .
 
@@ -45,7 +48,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Installer Playwright et les navigateurs
 RUN python -m playwright install chromium
-RUN python -m playwright install-deps chromium
 
 # Copier le code de l'application
 COPY --chown=app:app . .
